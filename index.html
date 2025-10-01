@@ -1,0 +1,222 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maa Durga Puja</title>
+    <style>
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            font-family: sans-serif;
+        }
+
+        .bg {
+            background: url('maa-durga.jpg') no-repeat center center/cover;
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #offerBtn {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 12px 24px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 8px;
+            background-color: #d6336c;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            z-index: 20;
+        }
+
+        #offerBtn:hover {
+            background-color: #b02456;
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 30px;
+            /* bigger base size */
+            animation: rise 3s linear forwards;
+            z-index: 10;
+            pointer-events: none;
+            opacity: 1;
+            /* valid opacity */
+        }
+
+        @keyframes rise {
+            0% {
+                transform: translateY(90vh) rotate(0deg);
+                /* start slightly higher */
+                opacity: 1;
+                /* fully visible */
+            }
+
+
+            100% {
+                transform: translateY(-100px) rotate(-360deg);
+                opacity: 0;
+                /* fade out at top */
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg">
+        <audio id="mantra" src="mantra.mp3" autoplay loop></audio>
+        <button id="offerBtn">🌸 Offer Flowers</button>
+        <div id="flowerContainer"></div>
+    </div>
+
+    <script>
+        const btn = document.getElementById('offerBtn');
+        const flowerContainer = document.getElementById('flowerContainer');
+        const flowers = ['🌸', '🌺', '🌻', '🌼'];
+
+        btn.addEventListener('click', () => {
+            throwFlowers();
+        });
+
+        function throwFlowers() {
+            for (let i = 0; i < 15; i++) {
+                const flower = document.createElement('div');
+                flower.classList.add('flower');
+                flower.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+                flower.style.left = Math.random() * 100 + 'vw';
+                flower.style.fontSize = 30 + Math.random() * 30 + 'px';  // bigger flowers
+                flower.style.animationDuration = 2 + Math.random() * 2 + 's';
+                flowerContainer.appendChild(flower);
+                setTimeout(() => flower.remove(), 8000);
+            }
+        }
+
+    </script>
+</body>
+
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maa Durga Puja</title>
+    <style>
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            font-family: sans-serif;
+        }
+
+        .bg {
+            background: url('maa-durga.jpg') no-repeat center center/cover;
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #offerBtn {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 12px 24px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 8px;
+            background-color: #d6336c;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            z-index: 20;
+        }
+
+        #offerBtn:hover {
+            background-color: #b02456;
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 30px;
+            animation: rise 3s linear forwards;
+            z-index: 10;
+            pointer-events: none;
+            opacity: 1;
+        }
+
+        @keyframes rise {
+            0% {
+                transform: translateY(90vh) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-100px) rotate(-360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg">
+        <audio id="mantra" src="mantra.mp3" loop></audio>
+        <button id="offerBtn">🌸 Offer Flowers</button>
+        <div id="flowerContainer"></div>
+    </div>
+
+    <script>
+        const btn = document.getElementById('offerBtn');
+        const flowerContainer = document.getElementById('flowerContainer');
+        const mantraAudio = document.getElementById('mantra');
+        const flowers = ['🌸', '🌺', '🌻', '🌼'];
+        let mantraStarted = false; // track if audio has started
+
+        btn.addEventListener('click', () => {
+            throwFlowers();
+
+            // Start the mantra on first click
+            if (!mantraStarted) {
+                mantraAudio.play().catch(err => {
+                    console.log('Audio play prevented:', err);
+                });
+                mantraStarted = true;
+            }
+        });
+
+        function throwFlowers() {
+            for (let i = 0; i < 60; i++) {
+                const flower = document.createElement('div');
+                flower.classList.add('flower');
+                flower.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+                flower.style.left = Math.random() * 100 + 'vw';
+                flower.style.fontSize = 30 + Math.random() * 30 + 'px';
+                flower.style.animationDuration = 2 + Math.random() * 2 + 's';
+                flowerContainer.appendChild(flower);
+                setTimeout(() => flower.remove(), 4000);
+            }
+        }
+    </script>
+</body>
+
+</html>
